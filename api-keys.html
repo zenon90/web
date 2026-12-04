@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مفاتيح Zenon90 API | Zenon</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="fav.jpg" type="image/jpeg"><link rel="shortcut icon" href="fav.jpg" type="image/jpeg"><link rel="apple-touch-icon" href="fav.jpg"></head><body>
+<header class="topbar"><button class="iconbtn" onclick="toggleSidebar()">☰</button><div class="logo">ZE<span>NON</span></div><div class="avatar" onclick="location.href='profile'">Z</div></header>
+<aside class="sidebar" id="sidebar">
+<a href="./">القائمة الرئيسية</a>
+<a href="updates">قناة التحديثات</a>
+<a href="works">أعمال المطور</a>
+<a href="collab">أعمال التعاون</a>
+<a href="services">الخدمات</a>
+<a href="delivered">خدمات تم تقديمها</a>
+<a href="profile">الملف الشخصي</a>
+<a href="dashboard" class="dev-only hidden">لوحة التحكم (للمطور)</a>
+<a href="api-keys">مفاتيح Zenon90 API</a>
+<a href="auth">تسجيل الدخول / إنشاء حساب</a>
+<a href="https://wa.me/201117092028" target="_blank">تواصل مع المطور مباشرة</a>
+<button class="apkbtn" onclick="alert('سيتم تحميل تطبيق Zenon APK من 【entity-GitHub¦canonical_name=GitHub】 Releases')">⬇ تحميل التطبيق APK</button>
+<button onclick="enableDev()">تفعيل وضع المطور للتجربة</button>
+</aside>
+
+<main class="main"><h1>🔑 مفاتيح Zenon90 API</h1><p>سجل دخول بحساب Zenon في المواقع والتطبيقات التانية</p>
+<div class="card"><h3>إنشاء مفتاح جديد</h3><input id="apiName" placeholder="اسم المشروع / الموقع"><button class="btn" onclick="genKey()">إنشاء مفتاح API</button><div id="keyOut" class="hidden" style="margin-top:10px"><div class="codebox" id="keyVal"></div><button class="btn2" onclick="navigator.clipboard.writeText(document.getElementById('keyVal').textContent);alert('تم النسخ')">نسخ المفتاح</button></div></div>
+<div class="card"><h3>كود الاستخدام - اختر اللغة (9 لغات)</h3><div class="tabs"><button class="active" onclick="showLang('js',this)">JavaScript</button><button onclick="showLang('py',this)">Python</button><button onclick="showLang('php',this)">PHP</button><button onclick="showLang('java',this)">Java</button><button onclick="showLang('kt',this)">Kotlin</button><button onclick="showLang('swift',this)">Swift</button><button onclick="showLang('cs',this)">C#</button><button onclick="showLang('go',this)">Go</button><button onclick="showLang('rb',this)">Ruby</button></div><div class="codebox" id="langCode"></div><button class="btn" onclick="zenonLogin()">🔐 زر الدخول بحساب Zenon - جربه</button><p class="small">عند الضغط: تفتح قائمة حسابات Zenon في المتصفح، تختار حساب، ولو معندكش حساب هتروح لإنشاء حساب في موقع Zenon.</p></div></main>
+<script>
+let codes={
+js:'// JavaScript - Zenon90 API\nconst key = "YOUR_ZENON_KEY";\nasync function loginWithZenon(){\n  const res = await fetch("https://zenon90.github.io/api/auth", {method:"POST", headers:{"Authorization":"Bearer "+key}});\n  const user = await res.json(); console.log(user);\n}',
+py:'# Python - Zenon90 API\nimport requests\nkey = "YOUR_ZENON_KEY"\nres = requests.post("https://zenon90.github.io/api/auth", headers={"Authorization": "Bearer "+key})\nprint(res.json())',
+php:'<?php // PHP - Zenon90 API\n$key = "YOUR_ZENON_KEY";\n$ch = curl_init("https://zenon90.github.io/api/auth");\ncurl_setopt($ch, CURLOPT_HTTPHEADER, ["Authorization: Bearer $key"]);',
+java:'// Java - Zenon90 API\nHttpRequest req = HttpRequest.newBuilder().uri(URI.create("https://zenon90.github.io/api/auth")).header("Authorization", "Bearer YOUR_ZENON_KEY").build();',
+kt:'// Kotlin - Zenon90 API\nval req = Request.Builder().url("https://zenon90.github.io/api/auth").addHeader("Authorization", "Bearer YOUR_ZENON_KEY").build()',
+swift:'// Swift - Zenon90 API\nvar req = URLRequest(url: URL(string: "https://zenon90.github.io/api/auth")!)\nreq.setValue("Bearer YOUR_ZENON_KEY", forHTTPHeaderField: "Authorization")',
+cs:'// C# - Zenon90 API\nvar client = new HttpClient();\nclient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "YOUR_ZENON_KEY");',
+go:'// Go - Zenon90 API\nreq, _ := http.NewRequest("POST", "https://zenon90.github.io/api/auth", nil)\nreq.Header.Set("Authorization", "Bearer YOUR_ZENON_KEY")',
+rb:'# Ruby - Zenon90 API\nrequire "net/http"\nuri = URI("https://zenon90.github.io/api/auth")\nreq = Net::HTTP::Post.new(uri)\nreq["Authorization"] = "Bearer YOUR_ZENON_KEY"'
+};
+function showLang(l,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.getElementById('langCode').textContent=codes[l];}
+function genKey(){let k='zenon90_'+Math.random().toString(36).slice(2,18); document.getElementById('keyOut').classList.remove('hidden'); document.getElementById('keyVal').textContent=k; Object.keys(codes).forEach(key=>codes[key]=codes[key].split('YOUR_ZENON_KEY').join(k)); showLang('js',document.querySelector('.tabs button'));}
+function zenonLogin(){let u=localStorage.getItem('zenon_user'); if(!u){ if(confirm('معندكش حساب Zenon؟ هتروح لإنشاء حساب')) location.href='auth'; } else { alert('اختر حساب Zenon: @'+u+' - تم تسجيل الدخول'); }}
+showLang('js',document.querySelector('.tabs button'));
+</script>
+<div class="float float-ai"><button onclick="toggleAI()" title="المساعدة الذكية">💜</button></div>
+<div class="float float-music"><button id="musicBtn" onclick="toggleMusic()">◀️</button></div>
+<div class="ai-box" id="aiBox"><div class="ai-head"><div><b>زينون AI</b><br><span class="small">مساعدتك في كل حاجة تخص Zenon</span></div><button class="btn2" onclick="toggleAI()">✕</button></div><div class="chat" id="aiChat"><div class="msg">زينون AI: أهلا بيك! أنا هنا أساعدك في الموقع وأعمال Zenon</div></div><div style="display:flex;gap:6px;padding:10px"><input id="aiInput" placeholder="اكتب رسالتك..."><button class="btn" onclick="sendAI()">إرسال</button><button class="btn2" onclick="voiceAI()">🎤</button></div></div>
+<audio id="audio" loop><source src="audio.mp3" type="audio/mpeg"></audio>
+<footer class="footer"><div class="socials">
+<a href="https://wa.me/201117092028" target="_blank" title="واتساب">💬</a>
+<a href="https://t.me/201117092028" target="_blank" title="تليجرام">✈️</a>
+<a href="mailto:zenon.90x@gmail.com" title="جيميل">✉️</a>
+<a href="https://www.facebook.com/share/1Lvm3GtkkZ/" target="_blank" title="فيسبوك">📘</a>
+<a href="https://www.instagram.com/zenon_v90?hvrq=NGg5OG9hYXIwNWJ3" target="_blank" title="انستجرام">📸</a>
+</div><div style="margin-top:8px">جميع الحقوق محفوظة zenon 90 ®</div><div><a href="https://zenon90.github.io/profile/">عن المطور</a> | <a href="https://zenon90.github.io/hubing/">سياسة الخدمة</a></div></footer>
+<script src="js/app.js"></script><script src="js/config.js"></script></body></html>
