@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قناة التحديثات | Zenon</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="fav.jpg" type="image/jpeg"><link rel="shortcut icon" href="fav.jpg" type="image/jpeg"><link rel="apple-touch-icon" href="fav.jpg"></head><body>
+<header class="topbar"><button class="iconbtn" onclick="toggleSidebar()">☰</button><div class="logo">ZE<span>NON</span></div><div class="avatar" onclick="location.href='profile'">Z</div></header>
+<aside class="sidebar" id="sidebar">
+<a href="./">القائمة الرئيسية</a>
+<a href="updates">قناة التحديثات</a>
+<a href="works">أعمال المطور</a>
+<a href="collab">أعمال التعاون</a>
+<a href="services">الخدمات</a>
+<a href="delivered">خدمات تم تقديمها</a>
+<a href="profile">الملف الشخصي</a>
+<a href="dashboard" class="dev-only hidden">لوحة التحكم (للمطور)</a>
+<a href="api-keys">مفاتيح Zenon90 API</a>
+<a href="auth">تسجيل الدخول / إنشاء حساب</a>
+<a href="https://wa.me/201117092028" target="_blank">تواصل مع المطور مباشرة</a>
+<button class="apkbtn" onclick="alert('سيتم تحميل تطبيق Zenon APK من 【entity-GitHub¦canonical_name=GitHub】 Releases')">⬇ تحميل التطبيق APK</button>
+<button onclick="enableDev()">تفعيل وضع المطور للتجربة</button>
+</aside>
+
+<main class="main"><h1>📢 قناة التحديثات</h1>
+<div class="card"><label>اكتب تحديث جديد (للمطور والمشرفين)</label><textarea id="postText" placeholder="اكتب التحديث هنا..."></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn2" onclick="alert('اختر: وسائط (صورة / فيديو حتى 5 دقائق) أو زر (اسم + رابط - حتى 3 أزرار)')">📎 إرفاق</button><input type="file" accept="image/*,video/*" style="flex:1"><button class="btn" onclick="publishPost()">نشر</button></div><p class="small">المستخدمين المسجلين فقط يقدروا يعلقوا ويتفاعلوا - التفاعل مرة واحدة بس لكل منشور.</p></div>
+<div id="posts"></div></main>
+<script>
+let posts = JSON.parse(localStorage.getItem('zenon_posts')||'[]');
+if(posts.length===0){posts=[{name:'Zenon',tag:'مطور',text:'أهلا بيكم في قناة Zenon - هنا هتلاقي كل التحديثات الجديدة.',likes:12,comments:['عاش يا وحش!']},{name:'مشرف Zenon',tag:'مشرف',text:'تحديث جديد: تم تحسين سرعة الموقع وإضافة قسم أعمال التعاون.',likes:7,comments:['جميل جدا']}];}
+function render(){let el=document.getElementById('posts'); el.innerHTML=posts.map((p,i)=>'<div class="card"><div style="display:flex;justify-content:space-between"><b onclick="location.href=\'profile\'" style="cursor:pointer">'+p.name+'</b><span class="tag">'+p.tag+'</span></div><p>'+p.text+'</p><div><button class="btn2" onclick="react('+i+')">💜 '+p.likes+'</button> <button class="btn2" onclick="alert(\'اللي تفاعلوا: Zenon, Ahmed, Sara\')">مين تفاعل؟</button></div><div>'+p.comments.map(c=>'<div class="msg" onclick="location.href=\'profile\'">💬 '+c+'</div>').join('')+'</div><div style="display:flex;gap:6px"><input id="c'+i+'" placeholder="اكتب تعليق..."><button class="btn" onclick="comment('+i+')">تعليق</button></div></div>').join('');}
+function publishPost(){let t=document.getElementById('postText').value.trim(); if(!t) return alert('اكتب حاجة الأول'); posts.unshift({name:'Zenon',tag:'مطور',text:t,likes:0,comments:[]}); localStorage.setItem('zenon_posts',JSON.stringify(posts)); document.getElementById('postText').value=''; render();}
+function react(i){ if(localStorage.getItem('react_'+i)) return alert('انت تفاعلت قبل كده - مرة واحدة بس'); posts[i].likes++; localStorage.setItem('react_'+i,'1'); localStorage.setItem('zenon_posts',JSON.stringify(posts)); render();}
+function comment(i){let v=document.getElementById('c'+i).value.trim(); if(!v) return; posts[i].comments.push(v); localStorage.setItem('zenon_posts',JSON.stringify(posts)); render();}
+render();
+</script>
+<div class="float float-ai"><button onclick="toggleAI()" title="المساعدة الذكية">💜</button></div>
+<div class="float float-music"><button id="musicBtn" onclick="toggleMusic()">◀️</button></div>
+<div class="ai-box" id="aiBox"><div class="ai-head"><div><b>زينون AI</b><br><span class="small">مساعدتك في كل حاجة تخص Zenon</span></div><button class="btn2" onclick="toggleAI()">✕</button></div><div class="chat" id="aiChat"><div class="msg">زينون AI: أهلا بيك! أنا هنا أساعدك في الموقع وأعمال Zenon</div></div><div style="display:flex;gap:6px;padding:10px"><input id="aiInput" placeholder="اكتب رسالتك..."><button class="btn" onclick="sendAI()">إرسال</button><button class="btn2" onclick="voiceAI()">🎤</button></div></div>
+<audio id="audio" loop><source src="audio.mp3" type="audio/mpeg"></audio>
+<footer class="footer"><div class="socials">
+<a href="https://wa.me/201117092028" target="_blank" title="واتساب">💬</a>
+<a href="https://t.me/201117092028" target="_blank" title="تليجرام">✈️</a>
+<a href="mailto:zenon.90x@gmail.com" title="جيميل">✉️</a>
+<a href="https://www.facebook.com/share/1Lvm3GtkkZ/" target="_blank" title="فيسبوك">📘</a>
+<a href="https://www.instagram.com/zenon_v90?hvrq=NGg5OG9hYXIwNWJ3" target="_blank" title="انستجرام">📸</a>
+</div><div style="margin-top:8px">جميع الحقوق محفوظة zenon 90 ®</div><div><a href="https://zenon90.github.io/profile/">عن المطور</a> | <a href="https://zenon90.github.io/hubing/">سياسة الخدمة</a></div></footer>
+<script src="js/app.js"></script><script src="js/config.js"></script></body></html>
