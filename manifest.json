@@ -1,0 +1,9 @@
+{
+  "name": "Zenon",
+  "short_name": "Zenon",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0018",
+  "theme_color": "#a855f7",
+  "icons": [{ "src": "fav.jpg", "sizes": "512x512", "type": "image/jpeg" }]
+}
