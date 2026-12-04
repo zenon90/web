@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الملف الشخصي | Zenon</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="fav.jpg" type="image/jpeg"><link rel="shortcut icon" href="fav.jpg" type="image/jpeg"><link rel="apple-touch-icon" href="fav.jpg"></head><body>
+<header class="topbar"><button class="iconbtn" onclick="toggleSidebar()">☰</button><div class="logo">ZE<span>NON</span></div><div class="avatar" onclick="location.href='profile'">Z</div></header>
+<aside class="sidebar" id="sidebar">
+<a href="./">القائمة الرئيسية</a>
+<a href="updates">قناة التحديثات</a>
+<a href="works">أعمال المطور</a>
+<a href="collab">أعمال التعاون</a>
+<a href="services">الخدمات</a>
+<a href="delivered">خدمات تم تقديمها</a>
+<a href="profile">الملف الشخصي</a>
+<a href="dashboard" class="dev-only hidden">لوحة التحكم (للمطور)</a>
+<a href="api-keys">مفاتيح Zenon90 API</a>
+<a href="auth">تسجيل الدخول / إنشاء حساب</a>
+<a href="https://wa.me/201117092028" target="_blank">تواصل مع المطور مباشرة</a>
+<button class="apkbtn" onclick="alert('سيتم تحميل تطبيق Zenon APK من 【entity-GitHub¦canonical_name=GitHub】 Releases')">⬇ تحميل التطبيق APK</button>
+<button onclick="enableDev()">تفعيل وضع المطور للتجربة</button>
+</aside>
+
+<main class="main"><h1>👤 الملف الشخصي</h1><div class="card"><div style="text-align:center"><label for="avatarInput"><div class="avatar" style="width:100px;height:100px;font-size:36px;margin:auto">Z</div><p class="small">اضغط على الصورة لتغييرها من المعرض</p></label><input type="file" id="avatarInput" accept="image/*" class="hidden"><h2 id="showName">Zenon</h2><p id="showUser">@zenon_90</p><p id="showBio">مطور برامج - تطبيقات ومواقع وبوتات</p></div>
+<label>الاسم (35 حرف كحد أقصى - ممنوع الإيموجي) <span id="nameCount">5 / 35</span></label><input id="pName" maxlength="35" value="Zenon" oninput="validateProfile()">
+<label>اسم المستخدم (15 حرف - إنجليزي و _ فقط) <span id="userCount">8 / 15</span></label><input id="pUser" maxlength="15" value="zenon_90" oninput="validateProfile()">
+<label>وصف المستخدم (75 حرف - يقبل كل حاجة) <span id="bioCount">0 / 75</span></label><textarea id="pBio" maxlength="75" oninput="validateProfile()">مطور برامج - تطبيقات ومواقع وبوتات</textarea>
+<p id="pError" style="color:#fda4af"></p><button class="btn" onclick="saveProfile()">حفظ الملف الشخصي</button>
+<div class="dev-only hidden" style="margin-top:14px"><label>الوسم الخاص بالمطور في القناة</label><input id="devTag" value="مطور"><button class="btn2" onclick="alert('تم تعديل الوسم')">تعديل الوسم</button></div></div>
+<p class="small">الملف الشخصي علني - أي حد يقدر يدخل عليه من التعليقات والتفاعلات في القناة.</p>
+<p class="small">تواصل: واتساب https://wa.me/201117092028 | تليجرام https://t.me/201117092028 | جيميل zenon.90x@gmail.com</p></main>
+<script>
+function validateProfile(){let n=document.getElementById('pName').value; document.getElementById('nameCount').textContent=n.length+' / 35'; let u=document.getElementById('pUser').value; document.getElementById('userCount').textContent=u.length+' / 15'; let b=document.getElementById('pBio').value; document.getElementById('bioCount').textContent=b.length+' / 75'; let err=''; if(/[\uD800-\uDBFF]/.test(n)) err='الاسم لا يقبل الإيموجي'; if(!/^[A-Za-z0-9_]*$/.test(u)) err='اسم المستخدم يقبل إنجليزي و _ فقط'; document.getElementById('pError').textContent=err;}
+function saveProfile(){validateProfile(); if(document.getElementById('pError').textContent) return alert(document.getElementById('pError').textContent); document.getElementById('showName').textContent=document.getElementById('pName').value; document.getElementById('showUser').textContent='@'+document.getElementById('pUser').value; document.getElementById('showBio').textContent=document.getElementById('pBio').value; alert('تم حفظ الملف');}
+validateProfile();
+</script>
+<div class="float float-ai"><button onclick="toggleAI()" title="المساعدة الذكية">💜</button></div>
+<div class="float float-music"><button id="musicBtn" onclick="toggleMusic()">◀️</button></div>
+<div class="ai-box" id="aiBox"><div class="ai-head"><div><b>زينون AI</b><br><span class="small">مساعدتك في كل حاجة تخص Zenon</span></div><button class="btn2" onclick="toggleAI()">✕</button></div><div class="chat" id="aiChat"><div class="msg">زينون AI: أهلا بيك! أنا هنا أساعدك في الموقع وأعمال Zenon</div></div><div style="display:flex;gap:6px;padding:10px"><input id="aiInput" placeholder="اكتب رسالتك..."><button class="btn" onclick="sendAI()">إرسال</button><button class="btn2" onclick="voiceAI()">🎤</button></div></div>
+<audio id="audio" loop><source src="audio.mp3" type="audio/mpeg"></audio>
+<footer class="footer"><div class="socials">
+<a href="https://wa.me/201117092028" target="_blank" title="واتساب">💬</a>
+<a href="https://t.me/201117092028" target="_blank" title="تليجرام">✈️</a>
+<a href="mailto:zenon.90x@gmail.com" title="جيميل">✉️</a>
+<a href="https://www.facebook.com/share/1Lvm3GtkkZ/" target="_blank" title="فيسبوك">📘</a>
+<a href="https://www.instagram.com/zenon_v90?hvrq=NGg5OG9hYXIwNWJ3" target="_blank" title="انستجرام">📸</a>
+</div><div style="margin-top:8px">جميع الحقوق محفوظة zenon 90 ®</div><div><a href="https://zenon90.github.io/profile/">عن المطور</a> | <a href="https://zenon90.github.io/hubing/">سياسة الخدمة</a></div></footer>
+<script src="js/app.js"></script><script src="js/config.js"></script></body></html>
