@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الخدمات | Zenon</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="fav.jpg" type="image/jpeg"><link rel="shortcut icon" href="fav.jpg" type="image/jpeg"><link rel="apple-touch-icon" href="fav.jpg"></head><body>
+<header class="topbar"><button class="iconbtn" onclick="toggleSidebar()">☰</button><div class="logo">ZE<span>NON</span></div><div class="avatar" onclick="location.href='profile'">Z</div></header>
+<aside class="sidebar" id="sidebar">
+<a href="./">القائمة الرئيسية</a>
+<a href="updates">قناة التحديثات</a>
+<a href="works">أعمال المطور</a>
+<a href="collab">أعمال التعاون</a>
+<a href="services">الخدمات</a>
+<a href="delivered">خدمات تم تقديمها</a>
+<a href="profile">الملف الشخصي</a>
+<a href="dashboard" class="dev-only hidden">لوحة التحكم (للمطور)</a>
+<a href="api-keys">مفاتيح Zenon90 API</a>
+<a href="auth">تسجيل الدخول / إنشاء حساب</a>
+<a href="https://wa.me/201117092028" target="_blank">تواصل مع المطور مباشرة</a>
+<button class="apkbtn" onclick="alert('سيتم تحميل تطبيق Zenon APK من GitHub Releases')">⬇ تحميل التطبيق APK</button>
+<button onclick="enableDev()">تفعيل وضع المطور للتجربة</button>
+</aside>
+
+<main class="main"><h1>🛠️ الخدمات</h1><div class="grid">
+<div class="card"><h3>📱 تطبيقات هاتف</h3><p>تطبيق أندرويد احترافي لمشروعك</p><button class="btn" onclick="openReq('تطبيق هاتف')">طلب الآن</button></div>
+<div class="card"><h3>🌐 مواقع إلكترونية</h3><p>موقع سريع ومتجاوب مع كل الأجهزة</p><button class="btn" onclick="openReq('موقع إلكتروني')">طلب الآن</button></div>
+<div class="card"><h3>🤖 بوتات واتساب وتليجرام وديسكورد</h3><p>بوت ذكي لإدارة شغلك والرد على عملاءك</p><button class="btn" onclick="openReq('بوت')">طلب الآن</button></div></div>
+<div class="card hidden" id="reqBox" style="margin-top:16px"><h3 id="reqTitle">طلب خدمة</h3><input id="reqName" placeholder="اسمك"><textarea id="reqDesc" placeholder="وصف الطلب بالتفصيل..."></textarea><button class="btn" onclick="sendReq()">إرسال للمطور</button><p class="small">هيوصل للمطور على واتساب: https://wa.me/201117092028 وتليجرام: https://t.me/201117092028</p></div></main>
+<script>let curS=''; function openReq(s){curS=s; document.getElementById('reqBox').classList.remove('hidden'); document.getElementById('reqTitle').textContent='طلب: '+s; window.scrollTo(0,document.body.scrollHeight);}
+function sendReq(){let n=document.getElementById('reqName').value.trim(), d=document.getElementById('reqDesc').value.trim(); if(!n||!d) return alert('اكتب اسمك ووصف الطلب'); let reqs=JSON.parse(localStorage.getItem('zenon_reqs')||'[]'); reqs.push({service:curS,name:n,desc:d}); localStorage.setItem('zenon_reqs',JSON.stringify(reqs)); alert('تم إرسال طلبك للمطور - هيتواصل معاك قريب'); document.getElementById('reqBox').classList.add('hidden');}</script>
+<div class="float float-ai"><button onclick="toggleAI()" title="المساعدة الذكية">💜</button></div>
+<div class="float float-music"><button id="musicBtn" onclick="toggleMusic()">◀️</button></div>
+<div class="ai-box" id="aiBox"><div class="ai-head"><div><b>زينون AI</b><br><span class="small">مساعدتك في كل حاجة تخص Zenon</span></div><button class="btn2" onclick="toggleAI()">✕</button></div><div class="chat" id="aiChat"><div class="msg">زينون AI: أهلا بيك! أنا هنا أساعدك في الموقع وأعمال Zenon</div></div><div style="display:flex;gap:6px;padding:10px"><input id="aiInput" placeholder="اكتب رسالتك..."><button class="btn" onclick="sendAI()">إرسال</button><button class="btn2" onclick="voiceAI()">🎤</button></div></div>
+<audio id="audio" loop><source src="audio.mp3" type="audio/mpeg"></audio>
+<footer class="footer"><div class="socials">
+<a href="https://wa.me/201117092028" target="_blank" title="واتساب">💬</a>
+<a href="https://t.me/201117092028" target="_blank" title="تليجرام">✈️</a>
+<a href="mailto:zenon.90x@gmail.com" title="جيميل">✉️</a>
+<a href="https://www.facebook.com/share/1Lvm3GtkkZ/" target="_blank" title="فيسبوك">📘</a>
+<a href="https://www.instagram.com/zenon_v90?hvrq=NGg5OG9hYXIwNWJ3" target="_blank" title="انستجرام">📸</a>
+</div><div style="margin-top:8px">جميع الحقوق محفوظة zenon 90 ®</div><div><a href="https://zenon90.github.io/profile/">عن المطور</a> | <a href="https://zenon90.github.io/hubing/">سياسة الخدمة</a></div></footer>
+<script src="js/app.js"></script><script src="js/config.js"></script></body></html>
