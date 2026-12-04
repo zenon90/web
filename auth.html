@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تسجيل الدخول | Zenon</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="manifest.json"><link rel="icon" href="fav.jpg" type="image/jpeg"><link rel="shortcut icon" href="fav.jpg" type="image/jpeg"><link rel="apple-touch-icon" href="fav.jpg"></head><body>
+<header class="topbar"><button class="iconbtn" onclick="toggleSidebar()">☰</button><div class="logo">ZE<span>NON</span></div><div class="avatar" onclick="location.href='profile'">Z</div></header>
+<aside class="sidebar" id="sidebar">
+<a href="./">القائمة الرئيسية</a>
+<a href="updates">قناة التحديثات</a>
+<a href="works">أعمال المطور</a>
+<a href="collab">أعمال التعاون</a>
+<a href="services">الخدمات</a>
+<a href="delivered">خدمات تم تقديمها</a>
+<a href="profile">الملف الشخصي</a>
+<a href="dashboard" class="dev-only hidden">لوحة التحكم (للمطور)</a>
+<a href="api-keys">مفاتيح Zenon90 API</a>
+<a href="auth">تسجيل الدخول / إنشاء حساب</a>
+<a href="https://wa.me/201117092028" target="_blank">تواصل مع المطور مباشرة</a>
+<button class="apkbtn" onclick="alert('سيتم تحميل تطبيق Zenon APK من 【entity-GitHub¦canonical_name=GitHub】 Releases')">⬇ تحميل التطبيق APK</button>
+<button onclick="enableDev()">تفعيل وضع المطور للتجربة</button>
+</aside>
+
+<main class="main"><h1>🔐 تسجيل الدخول / إنشاء حساب</h1><div class="tabs"><button class="active" onclick="showAuth('login',this)">تسجيل الدخول</button><button onclick="showAuth('signup',this)">إنشاء حساب</button></div>
+<div class="card" id="loginBox"><h3>تسجيل الدخول</h3><input id="lUser" placeholder="اسم المستخدم"><input id="lPass" type="password" placeholder="كلمة المرور"><button class="btn" onclick="login()">دخول</button><br><br><button class="btn2" onclick="forgot()">نسيت كلمة المرور؟</button><div id="forgotBox" class="hidden" style="margin-top:10px"><input placeholder="بريدك الإلكتروني"><button class="btn" onclick="sendCode()">إرسال رمز التحقق</button><input placeholder="رمز التحقق (جرب 123456)"><button class="btn" onclick="alert('تم إعادة تعيين كلمة المرور')">إعادة تعيين</button><p class="small">لو سجلت بجوجل/آبل: هنفتح لك قائمة حسابات الجهاز تختار منها، وبعدها تعيد تعيين كلمة المرور.</p></div></div>
+<div class="card hidden" id="signupBox"><h3>إنشاء حساب</h3><button class="btn" onclick="signupGoogle()">المتابعة بجوجل</button> <button class="btn2" onclick="signupApple()">المتابعة بآبل</button><hr><input placeholder="بريدك الإلكتروني"><button class="btn" onclick="sendCode2()">إرسال رمز التحقق على البريد</button><div id="signupStep2" class="hidden"><input placeholder="رمز التحقق (123456)"><input placeholder="اسم المستخدم الجديد (إنجليزي و _ فقط)"><input type="password" placeholder="كلمة المرور الجديدة"><button class="btn" onclick="alert('تم إنشاء حسابك - أهلا بيك في Zenon')">إنشاء الحساب</button></div></div></main>
+<script>function showAuth(t,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.getElementById('loginBox').classList.toggle('hidden',t!=='login'); document.getElementById('signupBox').classList.toggle('hidden',t!=='signup');}
+function login(){ if(!document.getElementById('lUser').value||!document.getElementById('lPass').value) return alert('اكتب اسم المستخدم وكلمة المرور'); localStorage.setItem('zenon_user',document.getElementById('lUser').value); alert('تم تسجيل الدخول'); location.href='./';}
+function forgot(){document.getElementById('forgotBox').classList.remove('hidden');}
+function sendCode(){alert('تم إرسال رمز التحقق على بريدك (تجريبي: 123456)');}
+function sendCode2(){alert('تم إرسال رمز التحقق (تجريبي: 123456)'); document.getElementById('signupStep2').classList.remove('hidden');}
+function signupGoogle(){alert('فتح قائمة حسابات جوجل على الجهاز... اختار حساب، وبعدها أنشئ اسم مستخدم وكلمة مرور'); document.getElementById('signupStep2').classList.remove('hidden');}
+function signupApple(){alert('فتح قائمة حسابات آبل على الجهاز...'); document.getElementById('signupStep2').classList.remove('hidden');}</script>
+<div class="float float-ai"><button onclick="toggleAI()" title="المساعدة الذكية">💜</button></div>
+<div class="float float-music"><button id="musicBtn" onclick="toggleMusic()">◀️</button></div>
+<div class="ai-box" id="aiBox"><div class="ai-head"><div><b>زينون AI</b><br><span class="small">مساعدتك في كل حاجة تخص Zenon</span></div><button class="btn2" onclick="toggleAI()">✕</button></div><div class="chat" id="aiChat"><div class="msg">زينون AI: أهلا بيك! أنا هنا أساعدك في الموقع وأعمال Zenon</div></div><div style="display:flex;gap:6px;padding:10px"><input id="aiInput" placeholder="اكتب رسالتك..."><button class="btn" onclick="sendAI()">إرسال</button><button class="btn2" onclick="voiceAI()">🎤</button></div></div>
+<audio id="audio" loop><source src="audio.mp3" type="audio/mpeg"></audio>
+<footer class="footer"><div class="socials">
+<a href="https://wa.me/201117092028" target="_blank" title="واتساب">💬</a>
+<a href="https://t.me/201117092028" target="_blank" title="تليجرام">✈️</a>
+<a href="mailto:zenon.90x@gmail.com" title="جيميل">✉️</a>
+<a href="https://www.facebook.com/share/1Lvm3GtkkZ/" target="_blank" title="فيسبوك">📘</a>
+<a href="https://www.instagram.com/zenon_v90?hvrq=NGg5OG9hYXIwNWJ3" target="_blank" title="انستجرام">📸</a>
+</div><div style="margin-top:8px">جميع الحقوق محفوظة zenon 90 ®</div><div><a href="https://zenon90.github.io/profile/">عن المطور</a> | <a href="https://zenon90.github.io/hubing/">سياسة الخدمة</a></div></footer>
+<script src="js/app.js"></script><script src="js/config.js"></script></body></html>
