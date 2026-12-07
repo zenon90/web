@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error 404 - جاري التحديث</title>
+    <!-- استدعاء خط عربي عصري -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090014;
+            --bg-purple: #1a0533;
+            --card-bg: rgba(32, 10, 58, 0.7);
+            --neon-purple: #b829ea;
+            --neon-pink: #ff007f;
+            --light-purple: #e0aaff;
+            --text-muted: #c7b8ea;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top right, #2e0854, var(--bg-dark) 60%),
+                        radial-gradient(circle at bottom left, #3c096c, var(--bg-dark) 60%);
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* تأثير إضاءة خلفية نيون */
+        .glow-orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--neon-purple);
+            filter: blur(130px);
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.4;
+            animation: float 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(-20px, -20px); }
+            100% { transform: translate(20px, 20px); }
+        }
+
+        /* تصميم البطاقة الرئيسية */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(184, 41, 234, 0.4);
+            box-shadow: 0 0 30px rgba(184, 41, 234, 0.25),
+                        inset 0 0 20px rgba(184, 41, 234, 0.1);
+            border-radius: 24px;
+            padding: 50px 35px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 45px rgba(184, 41, 234, 0.45),
+                        inset 0 0 25px rgba(184, 41, 234, 0.2);
+        }
+
+        /* بطاقة داخلية صغيرة لرقم الخطأ */
+        .error-badge {
+            display: inline-block;
+            background: rgba(184, 41, 234, 0.15);
+            border: 1px solid var(--neon-purple);
+            border-radius: 16px;
+            padding: 10px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 15px rgba(184, 41, 234, 0.3);
+        }
+
+        .error-code {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-purple),
+                         0 0 25px var(--neon-purple),
+                         0 0 45px var(--neon-pink);
+            direction: ltr;
+        }
+
+        /* النص التوضيحي */
+        .status-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--light-purple);
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        /* شريط تحميل وهمي يعزز فكرة التحديث */
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .progress-bar {
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, #7b2cbf, var(--neon-purple), #e0aaff);
+            box-shadow: 0 0 12px var(--neon-purple);
+            border-radius: 10px;
+            animation: loading 2.5s infinite ease-in-out;
+        }
+
+        @keyframes loading {
+            0% { width: 15%; transform: translateX(0); }
+            50% { width: 75%; }
+            100% { width: 15%; transform: translateX(-100%); }
+        }
+
+        /* زر التواصل مع المطور */
+        .dev-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(135deg, #5a189a 0%, #9d4edd 50%, #b829ea 100%);
+            border: 1px solid #e0aaff;
+            border-radius: 14px;
+            box-shadow: 0 0 20px rgba(184, 41, 234, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dev-btn:hover {
+            background: linear-gradient(135deg, #7b2cbf 0%, #b829ea 100%);
+            box-shadow: 0 0 30px rgba(184, 41, 234, 0.85),
+                        0 0 10px #ffffff;
+            transform: scale(1.02);
+        }
+
+        /* بطاقة الحقوق السفلية */
+        .footer-card {
+            position: relative;
+            z-index: 1;
+            margin-top: 20px;
+            background: rgba(20, 5, 38, 0.6);
+            border: 1px solid rgba(157, 78, 221, 0.25);
+            border-radius: 12px;
+            padding: 12px 25px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .footer-card span {
+            color: #e0aaff;
+            font-weight: 800;
+            text-shadow: 0 0 8px rgba(184, 41, 234, 0.6);
+        }
+
+        /* توافق مع الشاشات الصغيرة */
+        @media (max-width: 480px) {
+            .card {
+                padding: 35px 20px;
+            }
+            .error-code {
+                font-size: 2.8rem;
+            }
+            .status-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-orb"></div>
+
+    <!-- البطاقة الرئيسية -->
+    <main class="card">
+        <div class="error-badge">
+            <h1 class="error-code">Error 404</h1>
+        </div>
+
+        <p class="status-text">جاري تنزيل تحديث للموقع يرجى المحاولة لاحقاً...</p>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar"></div>
+        </div>
+
+        <a href="https://wa.me/201117092028?text=%D8%A7%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%B4%D8%A3%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%8A%D8%B8%D9%87%D8%B1%20%D8%AE%D8%B7%D8%A3%20404%20." 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="dev-btn">
+            تواصل مع المطور
+        </a>
+    </main>
+
+    <!-- بطاقة الحقوق -->
+    <footer class="footer-card">
+        جميع الحقوق محفوظة <span>zenon 90 ®</span> .
+    </footer>
+
+</body>
+</html>
