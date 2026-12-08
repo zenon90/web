@@ -5,7 +5,7 @@
  * No external dependencies, binds 0.0.0.0 so it works inside containers.
  */
 import http from 'node:http';
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync, readFileSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,49 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
+
+/** Optional .env file for local development (never committed). */
+try {
+  const envFile = path.join(ROOT, '.env');
+  if (existsSync(envFile)) {
+    for (const rawLine of readFileSync(envFile, 'utf8').split('\n')) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#')) continue;
+      const eq = line.indexOf('=');
+      if (eq < 1) continue;
+      const key = line.slice(0, eq).trim();
+      const value = line.slice(eq + 1).trim().replace(/^['\"]|['\"]$/g, '');
+      if (!process.env[key]) process.env[key] = value;
+    }
+  }
+} catch (error) {
+  console.warn('could not read .env', error.message);
+}
+
+/** Only these variables are exposed to the browser through /env.js. */
+const PUBLIC_ENV_KEYS = [
+  'FIREBASE_API_KEY',
+  'FIREBASE_AUTH_DOMAIN',
+  'FIREBASE_DATABASE_URL',
+  'FIREBASE_PROJECT_ID',
+  'FIREBASE_STORAGE_BUCKET',
+  'FIREBASE_MESSAGING_SENDER_ID',
+  'FIREBASE_APP_ID',
+  'FIREBASE_MEASUREMENT_ID',
+  'GEMINI_API_KEY',
+  'GEMINI_MODEL',
+  'ZENON_APK_URL'
+];
+
+function envScript() {
+  const payload = {};
+  for (const key of PUBLIC_ENV_KEYS) {
+    const value = process.env[key];
+    if (value && value.trim()) payload[key] = value.trim();
+  }
+  const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+  return `window.__ZENON_ENV__ = ${json};`;
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -42,8 +85,12 @@ const MIME = {
 
 const BLOCKED = new Set([
   'server.js', 'package.json', 'package-lock.json', 'node_modules',
-  '.git', '.github', 'firestore.rules', 'storage.rules', 'README.md'
+  '.git', '.github', 'firestore.rules', 'storage.rules', 'README.md',
+  '.env', '.gitignore', '.env.example', 'android', 'Dockerfile'
 ]);
+
+/** Clean URLs that map a prefix to a single page folder. */
+const PREFIX_PAGES = { u: 'u' };
 
 function safePath(urlPath) {
   const decoded = decodeURIComponent(urlPath.split('?')[0]);
@@ -119,7 +166,24 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const topSegment = urlPath.split('/').filter(Boolean)[0] || '';
+    if (urlPath === '/env.js') {
+      send(res, 200, envScript(), MIME['.js'], {
+        'Cache-Control': 'no-store, must-revalidate',
+        'Referrer-Policy': 'no-referrer'
+      });
+      return;
+    }
+
+    const segments = urlPath.split('/').filter(Boolean);
+    if (segments.length > 1 && PREFIX_PAGES[segments[0]]) {
+      const folder = path.join(ROOT, PREFIX_PAGES[segments[0]], 'index.html');
+      if (await isFile(folder)) {
+        await sendFile(req, res, folder);
+        return;
+      }
+    }
+
+    const topSegment = segments[0] || '';
     if (BLOCKED.has(topSegment)) {
       send(res, 404, 'Not Found');
       return;
