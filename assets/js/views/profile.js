@@ -4,11 +4,11 @@
  * edits their channel tag and sees the four management buttons.
  */
 import { t, formatDate, localizedField } from '../i18n.js';
-import { icon, esc, avatarHtml, openModal, toast, confirmDialog, roleBadge, emptyState } from '../ui.js';
+import { icon, esc, avatarHtml, openModal, toast, confirmDialog, emptyState, compressImage } from '../ui.js';
 import {
   authState, isDev, isProgrammer, validateName, validateUsername, validateBio, signOutUser
 } from '../auth.js';
-import { COL, listDocs, updateDocDoc, updateUserDoc, getUserDoc, getUsernameDoc, claimUsername, compressImage, uploadToStorage, setRole } from '../store.js';
+import { updateUserDoc, getUserDoc, getUsernameDoc, claimUsername, uploadToStorage } from '../store.js';
 
 export async function renderProfile({ root }) {
   const username = decodeURIComponent(location.pathname.split('/').filter(Boolean)[1] || '');
