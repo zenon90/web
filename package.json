@@ -1,0 +1,14 @@
+{
+  "name": "zenon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zenon - portfolio, updates channel and client management for a software developer",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
