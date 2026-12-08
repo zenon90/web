@@ -17,7 +17,8 @@ export async function mountPage({ page, title, render, requiresAuth = false }) {
   applyFavicon();
   mountShell();
   shellMounted = true;
-  setPageTitle(title);
+  const titleText = () => (typeof title === 'function' ? title() : title);
+  setPageTitle(titleText());
 
   const root = document.getElementById('page') || document.body;
   let running = false;
@@ -74,7 +75,7 @@ export async function mountPage({ page, title, render, requiresAuth = false }) {
   });
 
   document.addEventListener('zenon:lang', () => {
-    setPageTitle(title);
+    setPageTitle(titleText());
     refreshShell();
     run(true);
   });
