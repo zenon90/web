@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Zenon</string>
+  <!-- Replaced with the live deployment URL during the build workflow. -->
+  <string name="site_url">https://zenon90-web.appjet.app/</string>
+</resources>
