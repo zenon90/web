@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Zenon — Cloud Storage security rules.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+
+    // Public images, avatars, screenshots and APK files.
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if signedIn()
+        && request.resource.size < 90 * 1024 * 1024
+        && (request.resource.contentType.matches('image/.*')
+            || request.resource.contentType.matches('video/.*')
+            || request.resource.contentType == 'application/vnd.android.package-archive');
+    }
+  }
+}

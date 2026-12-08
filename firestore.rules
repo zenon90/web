@@ -1,0 +1,92 @@
+rules_version = '2';
+
+// Zenon — Firestore security rules.
+// The developer account is identified by email; everyone else is a normal user.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isDev() { return signedIn() && request.auth.token.email == 'zenon.90x@gmail.com'; }
+    function profile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isMod() { return signedIn() && (isDev() || profile().role == 'mod'); }
+    function isStaff() { return isDev() || isMod(); }
+    function isProgrammer() { return signedIn() && (isDev() || profile().programmer == true); }
+    function notBanned() { return signedIn() && profile().banned != true; }
+    function publicProfile() {
+      return ['uid', 'name', 'username', 'usernameLower', 'bio', 'photoURL', 'role',
+              'programmer', 'channelTag', 'createdAt', 'banned', 'programmerRequest'];
+    }
+
+    match /users/{uid} {
+      allow read: if true;
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow update: if isDev()
+        || (request.auth.uid == uid && request.resource.data.diff(resource.data)
+              .affectedKeys().hasOnly(publicProfile()));
+      allow delete: if isDev();
+    }
+
+    match /usernames/{name} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isDev() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // Update channel posts: staff publish, the developer deletes.
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if isStaff()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 6000;
+      allow update: if isStaff() && resource.data.authorUid == request.auth.uid;
+      allow delete: if isDev();
+    }
+
+    match /reactions/{reactionId} {
+      allow read: if true;
+      allow create: if notBanned() && request.resource.data.uid == request.auth.uid;
+      allow update: if notBanned() && request.resource.data.uid == request.auth.uid;
+      allow delete: if isDev() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if notBanned() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isDev() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // Portfolio, collaboration, delivered work and the service requests inbox.
+    match /works/{id} {
+      allow read: if true;
+      allow write: if isDev();
+    }
+    match /collab/{id} {
+      allow read: if true;
+      allow write: if isDev();
+    }
+    match /delivered/{id} {
+      allow read: if true;
+      allow write: if isDev();
+    }
+    match /requests/{id} {
+      allow read: if isDev();
+      allow create: if request.resource.data.name is string
+        && request.resource.data.description is string;
+      allow update, delete: if isDev();
+    }
+
+    // zenon90 API keys belong to their programmer.
+    match /apiKeys/{id} {
+      allow read: if isDev() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isProgrammer() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isDev() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // Assistant knowledge base — read by everyone, written by the developer.
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isDev();
+    }
+  }
+}
