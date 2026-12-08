@@ -4,6 +4,8 @@
  */
 import { CONFIG, FIREBASE_READY } from './config.js';
 
+export { FIREBASE_READY };
+
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.5';
 
 let loading = null;
