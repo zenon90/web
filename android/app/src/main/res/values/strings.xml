@@ -2,5 +2,5 @@
 <resources>
   <string name="app_name">Zenon</string>
   <!-- Replaced with the live deployment URL during the build workflow. -->
-  <string name="site_url">https://zenon90-web.appjet.app/</string>
+  <string name="site_url">https://x1pjoa12c8.dev.ap-jt.com/</string>
 </resources>
