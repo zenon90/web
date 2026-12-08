@@ -1258,3 +1258,21 @@ Object.assign(DICT.en, {
   'sso.deny': 'Cancel',
   'sso.invalid': 'Invalid or expired request.'
 });
+
+Object.assign(DICT.ar, {
+  'assistant.open': 'المساعدة الذكية',
+  'assistant.send': 'إرسال',
+  'auth.error.emailTaken': 'هذا البريد مستخدم بالفعل.',
+  'common.message': 'الرسالة',
+  'common.saved': 'تم الحفظ',
+  'profile.inbox': 'الرسائل'
+});
+
+Object.assign(DICT.en, {
+  'assistant.open': 'Smart assistant',
+  'assistant.send': 'Send',
+  'auth.error.emailTaken': 'That email is already registered.',
+  'common.message': 'Message',
+  'common.saved': 'Saved',
+  'profile.inbox': 'Messages'
+});
